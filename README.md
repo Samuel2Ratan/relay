@@ -10,3 +10,13 @@ npm start
 ```
 
 Open `http://127.0.0.1:4173`.
+
+## GitHub Pages deployment
+
+Relay is configured for browser-only GitHub Pages hosting. Push the project to a GitHub repository on the `main` branch, then:
+
+1. Open **Settings** → **Pages**.
+2. Set **Source** to **GitHub Actions**.
+3. The included `.github/workflows/pages.yml` workflow will build and publish the site.
+
+The demo state runs entirely in the browser, so no API key or backend service is required.
