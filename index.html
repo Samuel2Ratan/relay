@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relay — Autonomous Incident Response</title>
+    <meta name="description" content="Relay coordinates AI agents to investigate and resolve operational incidents." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Relay home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Relay</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="command">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          Command
+        </button>
+        <button class="nav-item" data-view="runs">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></svg>
+          Agent runs
+          <span id="runCount" class="nav-count">0</span>
+        </button>
+        <button class="nav-item" data-view="intelligence">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Intelligence
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="status-dot"></div>
+        <div><strong>All systems</strong><span>4 agents online</span></div>
+      </div>
+      <button class="avatar" title="Operator menu">RS</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Operations control</p>
+          <h1 id="pageTitle">Incident command</h1>
+        </div>
+        <button id="newRunBtn" class="primary-btn">
+          <span>+</span> New incident
+        </button>
+      </header>
+
+      <section id="commandView" class="view active">
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div class="hero-head">
+              <div>
+                <span class="live-pill"><i></i> Live run</span>
+                <h2 id="incidentTitle">Payment webhook failures</h2>
+              </div>
+              <span id="severityBadge" class="severity">High</span>
+            </div>
+            <p id="incidentSummary" class="hero-summary">Relay is investigating a rise in failed payment webhooks and coordinating a controlled response.</p>
+            <div class="metric-row">
+              <div><span>Affected</span><strong id="affectedMetric">184</strong></div>
+              <div><span>Confidence</span><strong id="confidenceMetric">92%</strong></div>
+              <div><span>Time saved</span><strong id="timeMetric">38m</strong></div>
+            </div>
+            <div class="hero-actions">
+              <button id="advanceBtn" class="primary-btn">Advance agent run <span>→</span></button>
+              <button id="completeBtn" class="ghost-btn">Resolve incident</button>
+            </div>
+          </article>
+
+          <article class="agent-card">
+            <div class="card-head">
+              <div><p class="eyebrow">Current plan</p><h3>Response sequence</h3></div>
+              <span id="planProgress">1 / 4</span>
+            </div>
+            <div id="planList" class="plan-list"></div>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel">
+            <div class="card-head">
+              <div><p class="eyebrow">Agent activity</p><h3>Live execution trail</h3></div>
+              <span class="pulse-label"><i></i> Updating</span>
+            </div>
+            <div id="eventList" class="event-list"></div>
+          </article>
+
+          <article class="panel checklist-panel">
+            <div class="card-head">
+              <div><p class="eyebrow">Guardrails</p><h3>Human approval</h3></div>
+              <button id="clearChecksBtn" class="icon-btn" title="Reset checks">↻</button>
+            </div>
+            <div id="checklist" class="checklist"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="runsView" class="view">
+        <div class="table-card">
+          <div class="table-head"><span>Incident</span><span>Type</span><span>Severity</span><span>Status</span></div>
+          <div id="runsTable" class="runs-table"></div>
+        </div>
+      </section>
+
+      <section id="intelligenceView" class="view">
+        <div class="intelligence-grid">
+          <article class="panel insight-card">
+            <p class="eyebrow">Pattern detected</p>
+            <h2>Most incidents originate from one failed dependency.</h2>
+            <p>Relay found that 71% of recent response delays share a missing retry policy across webhook consumers.</p>
+            <button class="ghost-btn">Review recommendation</button>
+          </article>
+          <article class="panel score-card">
+            <p class="eyebrow">Autonomy score</p>
+            <div class="score-ring"><strong>87</strong><span>/100</span></div>
+            <p>High-confidence runs require no human intervention.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="runDialog">
+      <form id="runForm" method="dialog">
+        <div class="dialog-head">
+          <div><p class="eyebrow">Start a new response</p><h2>Describe the incident</h2></div>
+          <button type="button" id="closeDialogBtn" class="icon-btn">×</button>
+        </div>
+        <label>Incident title
+          <input id="incidentInput" name="title" required placeholder="e.g. Checkout requests failing in EU" />
+        </label>
+        <div class="form-row">
+          <label>Type
+            <select id="typeInput" name="type">
+              <option value="payment">Payment & webhooks</option>
+              <option value="access">Identity & access</option>
+              <option value="deploy">Deployment</option>
+            </select>
+          </label>
+          <label>Severity
+            <select id="severityInput" name="severity">
+              <option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option>
+            </select>
+          </label>
+        </div>
+        <label>Context <textarea id="contextInput" name="context" placeholder="Include symptoms, customers affected, or a recent change."></textarea></label>
+        <button type="submit" class="primary-btn full-btn">Launch agent team <span>→</span></button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
